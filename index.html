@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<title>Web Giải Trí</title>
+
+<style>
+body{
+    font-family: Arial;
+    margin:0;
+    background:#111;
+    color:white;
+}
+.top-title{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 30px;
+    background:#000;
+    color:#e53935;
+    font-size:26px;
+    font-weight:bold;
+}
+.right-company{
+    font-size:18px;
+    color:white;
+}
+header{
+    background:#e53935;
+    color:white;
+    padding:15px;
+    text-align:center;
+    font-size:24px;
+    font-weight:bold;
+}
+.menu{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    background:#222;
+    padding:10px;
+}
+.menu button{
+    padding:10px 20px;
+    border:none;
+    cursor:pointer;
+    color:white;
+    background:#444;
+    border-radius:6px;
+}
+.menu button:hover{
+    background:#e53935;
+}
+.search{
+    text-align:center;
+    margin:20px;
+}
+.search input{
+    padding:8px;
+    width:250px;
+}
+.container{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(180px,1fr));
+    gap:20px;
+    padding:20px;
+}
+.card{
+    background:#1a1a1a;
+    border-radius:15px;
+    overflow:hidden;
+    cursor:pointer;
+    transition:all 0.3s ease;
+    box-shadow:0 5px 15px rgba(0,0,0,0.6);
+    position:relative;
+}
+
+.card:hover{
+    transform:translateY(-8px) scale(1.03);
+    box-shadow:0 15px 30px rgba(0,0,0,0.8);
+}
+.card img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+    display:block;
+    transition:0.3s;
+}
+
+.card:hover img{
+    filter:brightness(70%);
+}
+.card p{
+    position:absolute;
+    bottom:15px;
+    left:15px;
+    right:15px;
+    margin:0;
+    font-size:16px;
+    font-weight:bold;
+    color:white;
+    text-align:left;
+    z-index:2;
+}
+.card::after{
+    content:"";
+    position:absolute;
+    bottom:0;
+    left:0;
+    width:100%;
+    height:60%;
+    background:linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+}
+.hidden{ display:none; }
+.detail{
+    position:fixed;
+    top:0;
+    left:100%;
+    width:100%;
+    height:100%;
+    background:white;
+    padding:30px;
+    text-align:center;
+    transition:0.4s;
+    z-index:999;
+    overflow:auto;
+}
+.detail.active{ left:0; }
+.detail img{
+    width:280px;
+    border-radius:10px;
+    margin:15px 0;
+}
+.detail button{
+    padding:10px 20px;
+    border:none;
+    background:#e53935;
+    color:white;
+    border-radius:6px;
+    cursor:pointer;
+}
+.feedback{
+    background:white;
+    padding:20px;
+    margin:20px;
+    border-radius:10px;
+    box-shadow:0 3px 8px rgba(0,0,0,0.1);
+}
+.feedback input, .feedback textarea{
+    width:100%;
+    padding:8px;
+    margin:8px 0;
+}
+.feedback button{
+    padding:10px 20px;
+    background:#e53935;
+    color:white;
+    border:none;
+    border-radius:6px;
+}
+footer{
+    text-align:center;
+    padding:25px;
+    background:#e53935;
+    color:white;
+    margin-top:20px;
+    font-size:16px;
+    line-height:1.8;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="top-title">
+    <span class="left-title">Thế giới Vui chơi , Học hỏi</span>
+    <span class="right-company">🎬FirePool</span>
+</div>
+
+<header>🎬 WEB GIẢI TRÍ</header>
+
+<div class="menu">
+    <button onclick="showSection('phim')">Phim</button>
+    <button onclick="showSection('video')">Video</button>
+    <button onclick="showSection('truyen')">Truyện Tranh</button>
+</div>
+
+<div class="search">
+    <input type="text" id="searchBox" placeholder="Tìm kiếm..." onkeyup="searchItem()">
+</div>
+
+<!-- ===== PHIM ===== -->
+<div id="phim" class="container section">
+
+<div class="card" onclick="openIframe('https://motchillkr.io/phim/mua-do')">
+    <img src="mưado.jpg">
+<p>Mưa Dỏ</p></div>
+
+<div class="card" onclick="openIframe('https://www.youtube.com/embed/kuAXKBFuvTY')">
+<img src="cochay.jpg">
+<p>Mùi Cỏ Cháy</p></div>
+<div class="card" onclick="openIframe('https://motchillki.io/phim/mat-biec/tap-full-sv-0')">
+<img src="matbiet.jpg">
+<p>Mắt Biếc</p></div>
+<div class="card" onclick="openIframe('https://motphimz.io/phim/nguoi-bat-tu-the-immortal-1703451143/tap-full')">
+<img src="battu.jpg">
+<p>Người Bất Tử</p></div>
+
+<div class="card" onclick="openIframe('https://motchillkr.io/phim/bo-gia')">
+<img src="bogia.jpg">
+<p>Bố Già</p></div>
+
+</div>
+
+<!-- ===== VIDEO ===== -->
+<div id="video" class="container section hidden">
+
+<div class="card" onclick="openVideo('sinh.mp4')">
+<img src="enzyme.jpg">
+<p>Thí Nghiệm Sinh Học</p></div>
+
+<div class="card" onclick="openVideo('hoa.mp4')">
+<img src="hcl.jpg">
+<p>Thí Nghiệm Hóa Học 1</p></div>
+
+<div class="card" onclick="openVideo('vatly2.mp4')">
+<img src="luctu.jpg">
+<p>Thí nghiệm tìm hiểu phương chiều Lực từ</p></div>
+
+</div>
+
+<!-- ===== TRUYỆN ===== -->
+<div id="truyen" class="container section hidden">
+
+<div class="card" onclick="openDoraemon()">
+<img src="doraemon.jpg"><p>Doraemon</p></div>
+<div class="card" onclick="openLord()">
+<img src="fool.jpg"><p>Lord of the Mysteries</p></div>
+<div class="card" onclick="openConan()">
+<img src="conan.jpg"><p>Conan</p></div>
+</div>
+
+<!-- ===== XEM NỘI DUNG ===== -->
+<div id="iframePage" class="detail">
+<h2>Xem nội dung</h2>
+
+<div id="playerArea"></div>
+
+<br><br>
+<button onclick="closePlayer()">⬅ Quay lại</button>
+</div>
+
+<div class="feedback">
+<h3>Phản hồi người dùng</h3>
+<input type="text" placeholder="Họ và tên">
+<textarea rows="4" placeholder="Nhập phản hồi của bạn..."></textarea>
+<button onclick="alert('Cảm ơn bạn đã phản hồi!')">Gửi phản hồi</button>
+</div>
+
+<footer>
+Công ty : FirePool <br>
+SDT: 0779497959 <br>
+Email: bocu123@gmail.com
+</footer>
+
+<script>
+    function searchItem(){
+    let key = document.getElementById("searchBox").value.toLowerCase().trim();
+
+    document.querySelectorAll(".card").forEach(card=>{
+        let text = card.innerText.toLowerCase();
+
+        if(text.includes(key)){
+            card.style.display = "block";
+        }else{
+            card.style.display = "none";
+        }
+    });
+}
+function showSection(id){
+    document.querySelectorAll(".section").forEach(s=>s.classList.add("hidden"));
+    document.getElementById(id).classList.remove("hidden");
+}
+
+function searchItem(){
+    let key = document.getElementById("searchBox").value.toLowerCase();
+    document.querySelectorAll(".card").forEach(card=>{
+        card.style.display = card.innerText.toLowerCase().includes(key) ? "block":"none";
+    });
+}
+
+function openIframe(link, description=""){
+    document.getElementById("playerArea").innerHTML =
+    `
+    <iframe width="100%" height="500px" style="border:none;" src="${link}"></iframe>
+
+    <br><br>
+    <button onclick="closePlayer()">⬅ Quay lại</button>
+
+    <p style="margin-top:20px; font-size:16px; line-height:1.6;">
+        ${description}
+    </p>
+    `;
+
+    document.getElementById("iframePage").classList.add("active");
+}
+
+function openVideo(file){
+    document.getElementById("playerArea").innerHTML =
+    '<video width="100%" height="500px" controls src="'+file+'"></video>';
+    document.getElementById("iframePage").classList.add("active");
+}
+
+function closePlayer(){
+    document.getElementById("playerArea").innerHTML = "";
+    document.getElementById("iframePage").classList.remove("active");
+} 
+
+function openDoraemon(){
+    document.getElementById("playerArea").innerHTML = `
+        <h2>Doraemon - Danh sách chương</h2>
+
+        <div style="
+            max-width:600px;
+            margin:20px auto;
+            background:#f5f5f5;
+            border-radius:10px;
+            padding:10px;
+            max-height:400px;
+            overflow-y:auto;
+        ">
+
+            <div style="padding:15px;border-bottom:1px solid #ddd;cursor:pointer;"
+                onclick="openIframe('https://www.truyentranhphapbi.com/2020/04/doraemon-ai-tuyen-tap-mau-tap-1.html')">
+                ➤ Chapter 1
+            </div>
+
+            <div style="padding:15px;border-bottom:1px solid #ddd;cursor:pointer;"
+                onclick="openIframe('https://www.truyentranhphapbi.com/2022/08/doremon-truyen-dai-mau-tap-2-lich-su.html')">
+                ➤ Chapter 2
+            </div>
+
+            <div style="padding:15px;cursor:pointer;"
+                onclick="openIframe('https://www.truyentranhphapbi.com/2023/01/oremon-truyen-dai-mau-tap-1-chu-khung.html')">
+                ➤ Chapter 3
+            </div>
+
+        </div>
+    `;
+
+    document.getElementById("iframePage").classList.add("active");
+}
+
+function openLord(){
+    document.getElementById("playerArea").innerHTML = `
+        <h2>Lord of the Mysteries - Danh sách chương</h2>
+
+        <div style="
+            max-width:600px;
+            margin:20px auto;
+            background:#f5f5f5;
+            border-radius:10px;
+            padding:10px;
+            max-height:400px;
+            overflow-y:auto;
+        ">
+
+            <div style="padding:15px;border-bottom:1px solid #ddd;cursor:pointer;"
+                onclick="openIframe('https://truyenqq.com.vn/quy-bi-chi-chu/chapter-1')">
+                ➤ Chapter 1
+            </div>
+
+            <div style="padding:15px;border-bottom:1px solid #ddd;cursor:pointer;"
+                onclick="openIframe('https://truyenqq.com.vn/quy-bi-chi-chu/chapter-2')">
+                ➤ Chapter 2
+            </div>
+
+            <div style="padding:15px;cursor:pointer;"
+                onclick="openIframe('https://truyenqq.com.vn/quy-bi-chi-chu/chapter-3')">
+                ➤ Chapter 3
+            </div>
+
+        </div>
+    `;
+    document.getElementById("iframePage").classList.add("active");
+}
+
+function openConan(){
+    document.getElementById("playerArea").innerHTML = `
+        <h2>Conan - Danh sách chương</h2>
+
+        <div style="
+            max-width:600px;
+            margin:20px auto;
+            background:#f5f5f5;
+            border-radius:10px;
+            padding:10px;
+            max-height:400px;
+            overflow-y:auto;
+        ">
+
+            <div style="padding:15px;border-bottom:1px solid #ddd;cursor:pointer;"
+                onclick="openIframe('https://tuoitho.mobi/doc-truyen/conan/chap-1.html#gsc.tab=0')">
+                ➤ Chapter 1
+            </div>
+
+            <div style="padding:15px;border-bottom:1px solid #ddd;cursor:pointer;"
+                onclick="openIframe('https://tuoitho.mobi/doc-truyen/conan/chap-2.html#gsc.tab=0')">
+                ➤ Chapter 2
+            </div>
+
+            <div style="padding:15px;cursor:pointer;"
+                onclick="openIframe('https://tuoitho.mobi/doc-truyen/conan/chap-3.html#gsc.tab=0')">
+                ➤ Chapter 3
+            </div>
+
+        </div>
+    `;
+    document.getElementById("iframePage").classList.add("active");
+}
+</script>
+
+</body>
+</html>
